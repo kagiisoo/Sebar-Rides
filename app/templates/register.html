@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Sign up</h1>
+<form method="post" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>I am a
+    <select name="role"><option value="rider">Rider (I need rides)</option><option value="driver">Driver (I give rides)</option></select>
+  </label>
+  <label>First name <input name="name" required maxlength="80"></label>
+  <label>Username <input name="username" required maxlength="40"></label>
+  <label>Password (6+ characters) <input type="password" name="password" required minlength="6"></label>
+  <label>Phone (use a made-up number for this demo) <input name="phone" maxlength="20"></label>
+  <label>Vehicle (drivers only, e.g. "White Toyota Hilux bakkie, 4 seats") <input name="vehicle" maxlength="120"></label>
+  <label>Number plate (drivers only, made-up in this demo) <input name="plate" maxlength="20"></label>
+  <button>Create account</button>
+</form>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Driver</h1>
+{% if not current_user.approved %}
+  <div class="flash">Your account is waiting for admin approval. You can accept rides once approved.</div>
+{% else %}
+<div class="card">
+  Status: <strong>{{ 'Available now' if current_user.available else 'Not available' }}</strong>
+  <form method="post" action="{{ url_for('main.toggle_availability') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="{{ 'alt' if current_user.available else '' }}">{{ 'Mark me not available' if current_user.available else 'Mark me available now' }}</button>
+  </form>
+</div>
+<h2>Open requests</h2>
+{% for r in open_rides %}
+  {% include "_ride.html" %}
+  <p class="muted">Rider: {{ r.rider.name }}</p>
+  <form method="post" action="{{ url_for('main.accept_ride', ride_id=r.id) }}" class="row">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Your price (R) <input type="number" name="price" min="0" max="5000" required></label>
+    <button>Accept</button>
+  </form>
+</div>
+{% else %}<p class="muted">No open requests right now.</p>{% endfor %}
+{% endif %}
+<h2>My accepted rides</h2>
+{% for r in mine %}
+  {% include "_ride.html" %}
+  <p>Rider: <strong>{{ r.rider.name }}</strong> · Phone: {{ r.rider.phone }} · Price: R{{ r.price }}</p>
+  {% if r.status == 'accepted' %}
+  <form method="post" action="{{ url_for('main.complete_ride', ride_id=r.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>Mark completed</button></form>
+  {% endif %}
+</div>
+{% else %}<p class="muted">Nothing yet.</p>{% endfor %}
+{% endblock %}

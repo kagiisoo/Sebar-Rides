@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Request a ride</h1>
+<form method="post" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Type
+    <select name="kind"><option value="shopping">Shopping run / trip to town</option><option value="urgent">Urgent</option></select>
+  </label>
+  <label>Pickup spot (describe it, e.g. "Near the tuck shop, Ward 4") <input name="pickup" required maxlength="120"></label>
+  <label>Going to <input name="destination" required maxlength="120" placeholder="e.g. Polokwane Shoprite"></label>
+  <label>When <input name="when" required maxlength="60" placeholder="e.g. Friday 08:00, or Now"></label>
+  <label>Passengers <input type="number" name="passengers" value="1" min="1" max="15"></label>
+  <label>Note (optional, e.g. "carrying groceries") <input name="note" maxlength="200"></label>
+  <button>Send request</button>
+</form>
+{% endblock %}

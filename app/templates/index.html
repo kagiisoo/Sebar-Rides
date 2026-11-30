@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Rides for the village</h1>
+<p>Request a ride to town for groceries, the clinic or an emergency. Local drivers see your request and accept it.</p>
+<p><a class="btn" href="{{ url_for('main.register') }}">Sign up</a> <a class="btn alt" style="background:#fff;color:#1d2320;border:1px solid #bcc5bd" href="{{ url_for('main.login') }}">Log in</a></p>
+<div class="banner"><strong>Medical emergency?</strong> Call <strong>10177</strong> (ambulance) or <strong>112</strong> from a cell phone first. This app does not replace emergency services.</div>
+<p class="muted">Prototype for the Samsung Innovation Internship entry assignment. All data is made up.</p>
+{% endblock %}

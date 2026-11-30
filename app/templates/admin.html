@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Admin</h1>
+<h2>Drivers waiting for approval</h2>
+{% for d in pending %}
+<div class="card">
+  <strong>{{ d.name }}</strong> ({{ d.username }})<br>{{ d.vehicle }} · Plate {{ d.plate }} · {{ d.phone }}
+  <form method="post" action="{{ url_for('main.approve_driver', user_id=d.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="approve" value="1"><button>Approve</button>
+  </form>
+</div>
+{% else %}<p class="muted">None.</p>{% endfor %}
+<h2>Approved drivers</h2>
+{% for d in drivers %}
+<div class="card">
+  <strong>{{ d.name }}</strong> · {{ d.vehicle }}
+  <form method="post" action="{{ url_for('main.approve_driver', user_id=d.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="approve" value="0"><button class="danger">Suspend</button>
+  </form>
+</div>
+{% else %}<p class="muted">None.</p>{% endfor %}
+<h2>All rides ({{ rides|length }})</h2>
+{% for r in rides %}
+  {% include "_ride.html" %}
+  <p class="muted">Rider: {{ r.rider.name }}{% if r.driver %} · Driver: {{ r.driver.name }} · R{{ r.price }}{% endif %}</p>
+</div>
+{% endfor %}
+{% endblock %}

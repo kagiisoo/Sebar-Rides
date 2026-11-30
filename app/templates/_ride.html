@@ -1,0 +1,6 @@
+<div class="card {{ 'urgent' if r.kind == 'urgent' }}">
+  <span class="tag {{ 'urgent' if r.kind == 'urgent' }}">{{ 'URGENT' if r.kind == 'urgent' else 'Shopping run' }}</span>
+  <span class="tag">{{ r.status }}</span>
+  <p><strong>{{ r.pickup }} → {{ r.destination }}</strong><br>
+  {{ r.when }} · {{ r.passengers }} passenger{{ 's' if r.passengers != 1 }}
+  {% if r.note %}<br><span class="muted">{{ r.note }}</span>{% endif %}</p>
