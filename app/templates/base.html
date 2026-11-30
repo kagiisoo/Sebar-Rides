@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{% block title %}Village Rides{% endblock %}</title>
+<title>{% block title %}Sebar Rides{% endblock %}</title>
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 <header>
-  <a href="{{ url_for('main.index') }}">Village Rides</a>
+  <a href="{{ url_for('main.index') }}">Sebar Rides</a>
   <span>
   {% if current_user.is_authenticated %}
     {{ current_user.name }} ({{ current_user.role }})

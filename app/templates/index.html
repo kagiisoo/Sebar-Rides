@@ -1,8 +1,18 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>Rides for the village</h1>
-<p>Request a ride to town for groceries, the clinic or an emergency. Local drivers see your request and accept it.</p>
-<p><a class="btn" href="{{ url_for('main.register') }}">Sign up</a> <a class="btn alt" style="background:#fff;color:#1d2320;border:1px solid #bcc5bd" href="{{ url_for('main.login') }}">Log in</a></p>
+<h1>Rides available in Molepo Village</h1>
+<p>Request a ride to town for groceries, the clinic or an emergency. Local drivers see your request and accept it. <strong>Areyeng!</strong> (Let's go!)</p>
+
+<div class="card">
+  <p><strong>Why this exists:</strong> Getting to town means waking up early to catch a taxi before 9am, a trip of about an hour and a half for R60. When something urgent happens, we run to the neighbours who have vans. This app shows who is free right now.</p>
+</div>
+
+<p>
+  <a class="btn" href="{{ url_for('main.register') }}">Sign up</a>
+  <a class="btn alt" href="{{ url_for('main.login') }}">Log in</a>
+</p>
+
 <div class="banner"><strong>Medical emergency?</strong> Call <strong>10177</strong> (ambulance) or <strong>112</strong> from a cell phone first. This app does not replace emergency services.</div>
+
 <p class="muted">Prototype for the Samsung Innovation Internship entry assignment. All data is made up.</p>
 {% endblock %}
