@@ -4,10 +4,10 @@ from .models import Ride, User, db
 USERS = [
     # username, password, name, role, phone (made-up), vehicle, plate (made-up), approved, available
     ("admin", "Admin#2026", "Test Admin", "admin", "0000000000", "", "", True, False),
-    ("rider1", "Rider#2026", "Thandi (test)", "rider", "0710000001", "", "", True, False),
+    ("rider1", "Rider#2026", "Mokgadi (test)", "rider", "0710000001", "", "", True, False),
     ("rider2", "Rider#2026", "Mpho (test)", "rider", "0710000002", "", "", True, False),
-    ("driver1", "Driver#2026", "Sipho (test)", "driver", "0720000001", "White Hilux bakkie, 4 seats", "TEST 001 L", True, True),
-    ("driver2", "Driver#2026", "Lerato (test)", "driver", "0720000002", "Silver Quantum, 14 seats", "TEST 002 L", False, False),
+    ("driver1", "Driver#2026", "Matome (test)", "driver", "0720000001", "White Hilux bakkie, 4 seats", "KG 141 L", True, True),
+    ("driver2", "Driver#2026", "Lerato (test)", "driver", "0720000002", "Silver Quantum, 14 seats", "MG 02 L", False, False),
 ]
 
 
