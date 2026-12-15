@@ -3,7 +3,7 @@
 A ride-request board for villages without ride-hailing. Riders post a request (shopping trip to town, clinic, urgent),
 approved local drivers accept it and set a price, and an admin approves drivers.
 
-> Prototype for the Samsung Innovation Internship 2027 entry assignment (Route B). All data is made up.
+>  All data is made up.
 > Not an emergency service: for a medical emergency call 10177 or 112.
 
 ## Run locally
